@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body data-theme="default">
+    <div class="app">
+      <header class="topbar">
+        <form id="search-form" class="search" role="search">
+          <label for="location-input" class="visually-hidden">City</label>
+          <input
+            id="location-input"
+            type="search"
+            placeholder="Search for a city"
+            autocomplete="off"
+            required
+          />
+          <button type="submit" class="search-btn">Search</button>
+        </form>
+
+        <div class="unit-toggle" role="group" aria-label="Temperature unit">
+          <button type="button" id="unit-c" class="unit-btn" aria-pressed="true">°C</button>
+          <button type="button" id="unit-f" class="unit-btn" aria-pressed="false">°F</button>
+        </div>
+      </header>
+
+      <main>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+
+        <div id="loader" class="loader" hidden aria-hidden="true">
+          <span class="loader-ring"></span>
+        </div>
+
+        <!-- Shown before the first search -->
+        <section id="empty" class="empty">
+          <h1>Weather forecast</h1>
+          <p>Search for a city, or try one of these:</p>
+          <div class="chips">
+            <button type="button" class="chip" data-city="London">London</button>
+            <button type="button" class="chip" data-city="New York">New York</button>
+            <button type="button" class="chip" data-city="Tokyo">Tokyo</button>
+            <button type="button" class="chip" data-city="Sydney">Sydney</button>
+          </div>
+        </section>
+
+        <div id="weather" class="weather" hidden>
+          <section class="hero" aria-labelledby="place-name">
+            <h1 id="place-name" class="place"></h1>
+            <p id="region" class="region"></p>
+            <p class="temp-row">
+              <span id="current-icon" class="current-icon" aria-hidden="true"></span>
+              <span id="current-temp" class="current-temp"></span>
+            </p>
+            <p id="conditions" class="conditions"></p>
+            <p id="hi-lo" class="hi-lo"></p>
+          </section>
+
+          <section class="panel hourly" aria-labelledby="hourly-title">
+            <h2 id="hourly-title">Next 24 hours</h2>
+            <ul id="hourly-list" class="hourly-list"></ul>
+          </section>
+
+          <section class="panel daily" aria-labelledby="daily-title">
+            <h2 id="daily-title">7-day forecast</h2>
+            <ul id="daily-list" class="daily-list"></ul>
+          </section>
+
+          <section class="panel details" aria-labelledby="details-title">
+            <h2 id="details-title">Details</h2>
+            <dl class="stats">
+              <div class="stat"><dt>Feels like</dt><dd id="feels-like"></dd></div>
+              <div class="stat"><dt>Humidity</dt><dd id="humidity"></dd></div>
+              <div class="stat"><dt>Wind</dt><dd id="wind"></dd></div>
+              <div class="stat"><dt>Chance of rain</dt><dd id="precip"></dd></div>
+              <div class="stat"><dt>Sunrise</dt><dd id="sunrise"></dd></div>
+              <div class="stat"><dt>Sunset</dt><dd id="sunset"></dd></div>
+            </dl>
+          </section>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <p>
+          Weather data by
+          <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a>
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>
